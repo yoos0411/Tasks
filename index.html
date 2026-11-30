@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的小站 | 新手练习作品</title>
+  <style>
+    /* ========== 基础样式 ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background-color: #f7f7f7;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    a {
+      color: #2b6cb0;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ========== 导航栏 ========== */
+    header {
+      background-color: #222;
+      color: #fff;
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: #fff;
+      font-size: 14px;
+    }
+
+    /* ========== 通用区块 ========== */
+    section {
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 24px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    h1, h2, h3 {
+      margin-bottom: 14px;
+      color: #222;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    /* ========== 首页横幅 ========== */
+    .hero {
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 40px 24px;
+      background: linear-gradient(135deg, #c5d2ea, #eaf3ff);
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: #444;
+    }
+
+    .time {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* ========== 关于我 ========== */
+    .about-content {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background-color: #d9e6f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      flex-shrink: 0;
+    }
+
+    /* ========== 技能卡片 ========== */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .skill-card {
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 18px;
+      background-color: #fafafa;
+    }
+
+    .skill-card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 0;
+    }
+
+    /* ========== 项目列表 ========== */
+    .project-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .project-item {
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #fff;
+      border: 1px solid #eee;
+    }
+
+    .project-cover {
+      height: 140px;
+      background-color: #e8f1ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+    }
+
+    .project-body {
+      padding: 16px;
+    }
+
+    .project-body h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .project-body p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    /* ========== 联系表单 ========== */
+    form {
+      margin-top: 16px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    button {
+      background-color: #2b6cb0;
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #245a94;
+    }
+
+    /* ========== 页脚 ========== */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 13px;
+      margin-top: 30px;
+    }
+
+    /* ========== 返回顶部 ========== */
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background-color: #222;
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: none;
+    }
+
+    .back-top.show {
+      display: block;
+    }
+
+    /* ========== 移动端适配 ========== */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 13px;
+      }
+
+      section {
+        margin: 18px 12px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 顶部导航 -->
+  <header>
+    <nav>
+      <div class="logo">我的小站</div>
+      <ul class="nav-links">
+        <li><a href="#home">首页</a></li>
+        <li><a href="#about">关于</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#projects">项目</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 首页横幅 -->
+  <section class="hero" id="home">
+    <h1>你好，欢迎来到我的小站 👋</h1>
+    <p>这是我学习网页制作时做的第一个简单网站，记录练习过程，也放一些自己的小项目。</p>
+    <p class="time" id="time"></p>
+  </section>
+
+  <!-- 关于我 -->
+  <section id="about">
+    <h2>关于我</h2>
+    <div class="about-content">
+      <div class="avatar">🙂</div>
+      <div>
+        <p>我是一名刚开始学习前端的新手，目前在练习 HTML、CSS 和 JavaScript。</p>
+        <p>我做网站的目标很简单：先把页面写清楚，再慢慢增加交互和样式。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能 -->
+  <section id="skills">
+    <h2>正在学习</h2>
+    <p>下面这些是我最近在练的内容，还不算精通，但都在一点点进步。</p>
+
+    <div class="skills">
+      <div class="skill-card">
+        <h3>HTML</h3>
+        <p>学习网页结构、标签、列表、表单和语义化写法。</p>
+      </div>
+      <div class="skill-card">
+        <h3>CSS</h3>
+        <p>练习布局、颜色、字体、卡片样式和移动端适配。</p>
+      </div>
+      <div class="skill-card">
+        <h3>JavaScript</h3>
+        <p>从简单按钮、时间显示和页面交互开始练起。</p>
+      </div>
+      <div class="skill-card">
+        <h3>Git</h3>
+        <p>学习提交代码、查看历史记录和部署到 GitHub Pages。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目 -->
+  <section id="projects">
+    <h2>我的项目</h2>
+    <p>这些都是练习作品，有些还比较粗糙，但每一个都让我学到了新东西。</p>
+
+    <div class="project-list">
+      <div class="project-item">
+        <div class="project-cover">📄</div>
+        <div class="project-body">
+          <h3>个人介绍页</h3>
+          <p>第一个静态网页，练习页面结构和基础 CSS 布局。</p>
+          <a href="#">查看详情</a>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-cover">✅</div>
+        <div class="project-body">
+          <h3>待办清单</h3>
+          <p>用 JavaScript 实现添加任务、删除任务和状态切换。</p>
+          <a href="#">查看详情</a>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-cover">🌤️</div>
+        <div class="project-body">
+          <h3>天气小页面</h3>
+          <p>练习数据展示和卡片布局，界面尽量做得清爽一点。</p>
+          <a href="#">查看详情</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section id="contact">
+    <h2>联系我</h2>
+    <p>如果你也是新手，或者有建议，欢迎给我留言。</p>
+
+    <form onsubmit="submitForm(event)">
+      <input type="text" placeholder="你的名字" required />
+      <input type="email" placeholder="你的邮箱" required />
+      <textarea rows="4" placeholder="想说的话..." required></textarea>
+      <button type="submit">发送</button>
+    </form>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>© 2025 我的小站 | 这是一个新手练习作品</p>
+  </footer>
+
+  <!-- 返回顶部 -->
+  <button class="back-top" id="backTop" onclick="scrollTop()">↑</button>
+
+  <script>
+    // 实时时间
+    function showTime() {
+      const now = new Date();
+      const timeText = now.toLocaleString("zh-CN");
+      document.getElementById("time").innerText = "当前时间：" + timeText;
+    }
+
+    // 返回顶部按钮显示控制
+    window.onscroll = function () {
+      const backTop = document.getElementById("backTop");
+      if (window.scrollY > 300) {
+        backTop.classList.add("show");
+      } else {
+        backTop.classList.remove("show");
+      }
+    };
+
+    function scrollTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    // 表单提交提示
+    function submitForm(event) {
+      event.preventDefault();
+      alert("收到啦！谢谢你的留言。");
+    }
+
+    // 页面加载后启动时间
+    window.onload = function () {
+      showTime();
+      setInterval(showTime, 1000);
+    };
+  </script>
+
+</body>
+</html>
