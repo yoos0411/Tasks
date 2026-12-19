@@ -15,7 +15,7 @@
 ## 第三阶段
 - [HTML学习笔记](第三阶段/HTML学习笔记.md)
 - [CSS学习笔记](第三阶段/CSS学习笔记.md)
-- [JavaScript学习笔记](第三阶段/JavaScript学习笔记.md)
+- [JavaScript学习笔记](第三阶段/JavaScript 学习笔记.md)
 - [编后感](第三阶段/编后感1.md)
 - [思考](第三阶段/lhz3.md)
 - 网页链接https://yoos0411.github.io/show/
