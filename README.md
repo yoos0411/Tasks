@@ -18,7 +18,7 @@
 - [JavaScript学习笔记](第三阶段/JavaScript学习笔记.md)
 - [编后感](第三阶段/编后感1.md)
 - [思考](第三阶段/lhz3.md)
-- 网页链接https://yoos0411.github.io/Tasks/
+- 网页链接https://yoos0411.github.io/show/
 ## 第四阶段
 - 网页链接https://yoos0411.github.io/Tasks/
 - [思考](第四阶段/lhz4.md)
